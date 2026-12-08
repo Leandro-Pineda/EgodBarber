@@ -1,0 +1,3 @@
+{ "name": "egodbarber", "version": "1.0.0",
+  "scripts": { "build": "tsc", "watch": "tsc -w", "start": "npx serve ." },
+  "devDependencies": { "typescript": "^5.4.0" } }

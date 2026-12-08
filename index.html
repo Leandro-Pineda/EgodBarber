@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EgodBarber · Barbería de autor en Barquisimeto | Reserva tu cita</title>
+  <meta name="description" content="Fades de precisión, diseños a navaja y barbas perfiladas en Santa Isabel. Un solo barbero, atención personalizada y reserva en línea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#informacion" aria-label="EgodBarber, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#8b3dff" stroke-width="1.5"/><path d="M13 12h14M13 20h10M13 28h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M27 17l4 6" stroke="#b78bff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="t">Egod<span>Barber</span></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#informacion">Información</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="admin.html" class="admin">Panel</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="informacion" class="hero">
+      <div>
+        <p class="eyebrow">Barbería de autor · Barquisimeto</p>
+        <h1>El nivel que tu imagen merece.</h1>
+        <p class="lead">Cada corte comienza con una conversación breve sobre tu estilo y tu rutina. Yo mismo te atiendo de principio a fin: degradado, tijera, diseño o barba, con tiempo para cuidar la simetría y el acabado. Reserva en línea y recibe tu confirmación por correo.</p>
+        <a class="btn" href="#form-reserva">Elegir servicio y reservar</a>
+        <ul class="datos">
+          <li><strong>+5 años</strong> de oficio y técnica</li>
+          <li><strong>Atención 1 a 1</strong> sin traspasos de silla</li>
+          <li><strong>Cupos limitados</strong> para cuidar cada detalle</li>
+        </ul>
+      </div>
+      <figure class="frame">
+        <img src="./resource/trabajo-1.jpg" alt="Corte degradado con barba perfilada en EgodBarber" width="822" height="1101" fetchpriority="high">
+        <figcaption>Fade medio con diseño</figcaption>
+      </figure>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios y reserva</h2>
+      <p class="sub">Selecciona tu servicio, elige día y hora disponible, y recibe la confirmación en tu correo. Cada cita incluye una breve asesoría de estilo.</p>
+      <div class="grid">
+        <div class="card"><h3>Corte de Cabello</h3><p>Corte adaptado a tu tipo de cabello y a la forma de tu rostro.</p><strong>$5</strong></div>
+        <div class="card"><h3>Corte de Cabello + Barba</h3><p>Corte, perfilado de barba en un mismo lugar.</p><strong>$5</strong></div>
+        <div class="card"><h3>Corte de Cabello + Barba y Cejas</h3><p>Corte con perfilado de barba y limpieza de cejas.</p><strong>$5</strong></div>
+      </div>
+
+      <h3 class="gtitle">Trabajos recientes</h3>
+      <div class="galeria" aria-label="Trabajos de EgodBarber">
+        <figure><img src="./resource/trabajo-3.jpg" alt="Fade bajo con líneas laterales y cruz tatuada en la nuca" loading="lazy" width="822" height="1101"><figcaption>Fade bajo con diseño</figcaption></figure>
+        <figure><img src="./resource/trabajo-2.jpg" alt="Textura rizada con degradado y barba definida" loading="lazy" width="822" height="1101"><figcaption>Textura, fade y barba</figcaption></figure>
+        <figure><img src="./resource/trabajo-1.jpg" alt="Degradado con diseño de líneas y flequillo texturizado" loading="lazy" width="822" height="1101"><figcaption>Fade con líneas y flequillo</figcaption></figure>
+      </div>
+      <a class="btn ghost ig" href="https://www.instagram.com/egod_barber_studio/" target="_blank" rel="noopener">Ver más trabajos en Instagram</a>
+
+      <form id="form-reserva" class="form" novalidate>
+        <h3>Reserva tu cita</h3>
+        <label>Nombre<input id="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido"></label>
+        <label>Correo<input id="correo" type="email" autocomplete="email" placeholder="Aquí recibirás tu confirmación y recordatorio"></label>
+        <label>Servicio
+          <select id="servicio">
+            <option value="">Elige un servicio</option>
+            <option value="Corte clásico" data-precio="5">Corte de cabello · $5</option>
+            <option value="Corte + barba" data-precio="5">Corte de cabello + barba · $5</option>
+            <option value="Corte + barba + cejas" data-precio="5">Corte de cabello + barba + cejas · $5</option>
+          </select>
+        </label>
+        <div class="dos">
+          <label>Día<input id="fecha" type="date"></label>
+          <label>Hora<select id="hora"><option value="">Primero elige un día</option></select></label>
+        </div>
+        <p id="precio" class="precio"></p>
+        <button id="btn-reservar" class="btn" type="submit">Reservar mi cita</button>
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section id="resenas">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <p class="sub">Clientes que confían su imagen a EgodBarber.</p>
+      <div class="grid">
+        <blockquote class="card">“Atención impecable y un degradado muy limpio. Reservé en línea y el recordatorio llegó a tiempo.”<cite>— Carlos M.</cite></blockquote>
+        <blockquote class="card">“Entiende lo que buscas y lo ejecuta con precisión. El mejor fade que me han hecho.”<cite>— Andrés R.</cite></blockquote>
+        <blockquote class="card">“Puntualidad, orden y mucho detalle. Salí con el corte y la barba exactamente como los quería.”<cite>— Luis P.</cite></blockquote>
+      </div>
+      <p class="nota">Reseñas de ejemplo: reemplázalas por las de tus clientes reales.</p>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto y ubicación</h2>
+      <p class="sub">¿Tienes una consulta o necesitas un horario especial? Escríbenos y te responderemos a la brevedad.</p>
+      <ul class="contacto">
+        <li>📍 Santa Isabel, calle 9 con carrera 1. Al lado de las residencias Yupas.</li>
+        <li>📞 <a href="tel:+10000000000">+1 000 000 0000</a></li>
+        <li>💬 <a href="https://wa.me/10000000000">WhatsApp</a></li>
+        <li>📷 <a href="https://www.instagram.com/egod_barber_studio/" target="_blank" rel="noopener">@egod_barber_studio</a> · <a href="https://linktr.ee/EgodBarber" target="_blank" rel="noopener">linktr.ee/EgodBarber</a></li>
+        <li>✉️ <a href="mailto:tucorreo@gmail.com">tucorreo@gmail.com</a></li>
+        <li>🕒 Atención desde las 10:00 am, con cita previa</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© 2026 EgodBarber · Santa Isabel</footer>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+:root {
+    --negro: #0b0b0f;
+    --panel: #15151d;
+    --morado: #7c3aed;
+    --morado2: #a78bfa;
+    --blanco: #fff;
+    --gris: #b8b8c7;
+    --ok: #22c55e;
+    --err: #ef4444
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55
+}
+
+a {
+    color: var(--morado2)
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .9rem 5%;
+    background: rgba(11, 11, 15, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #23232f
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--blanco);
+    text-decoration: none
+}
+
+.logo span {
+    color: var(--morado2)
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem
+}
+
+nav a {
+    color: var(--gris);
+    text-decoration: none;
+    font-size: .95rem
+}
+
+nav a:hover {
+    color: var(--blanco)
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 5%
+}
+
+section {
+    padding: 3.5rem 0
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.1;
+    margin: .3rem 0 1rem
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    margin: 0 0 .5rem
+}
+
+.hero {
+    padding-top: 4.5rem
+}
+
+.eyebrow {
+    color: var(--morado2);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .8rem;
+    margin: 0
+}
+
+.lead,
+.sub {
+    color: var(--gris);
+    max-width: 60ch
+}
+
+.btn {
+    display: inline-block;
+    background: var(--morado);
+    color: var(--blanco);
+    border: 0;
+    border-radius: 10px;
+    padding: .85rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none
+}
+
+.btn:hover {
+    background: #6d28d9
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: wait
+}
+
+.datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    color: var(--gris)
+}
+
+.datos strong {
+    color: var(--blanco)
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #26263a;
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin: 0
+}
+
+.card h3 {
+    margin: 0 0 .3rem
+}
+
+.card p {
+    color: var(--gris);
+    margin: 0 0 .6rem
+}
+
+.card strong {
+    color: var(--morado2);
+    font-size: 1.4rem
+}
+
+cite {
+    display: block;
+    margin-top: .6rem;
+    color: var(--morado2);
+    font-style: normal
+}
+
+.nota {
+    color: var(--gris);
+    font-size: .85rem
+}
+
+.form {
+    background: var(--panel);
+    border: 1px solid #26263a;
+    border-radius: 16px;
+    padding: 1.4rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 560px
+}
+
+.form h3 {
+    margin: 0
+}
+
+label {
+    display: grid;
+    gap: .35rem;
+    font-size: .9rem;
+    color: var(--gris)
+}
+
+input,
+select {
+    width: 100%;
+    background: var(--negro);
+    color: var(--blanco);
+    border: 1px solid #34344a;
+    border-radius: 10px;
+    padding: .75rem;
+    font-size: 1rem
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--morado);
+    border-color: transparent
+}
+
+.dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+}
+
+.precio {
+    margin: 0;
+    font-weight: 700;
+    color: var(--morado2)
+}
+
+.mensaje {
+    padding: .9rem 1rem;
+    border-radius: 10px;
+    font-size: .95rem
+}
+
+.mensaje.ok {
+    background: rgba(34, 197, 94, .15);
+    border: 1px solid var(--ok)
+}
+
+.mensaje.error {
+    background: rgba(239, 68, 68, .15);
+    border: 1px solid var(--err)
+}
+
+.mensaje.info {
+    background: rgba(124, 58, 237, .15);
+    border: 1px solid var(--morado)
+}
+
+.contacto {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: .6rem
+}
+
+footer {
+    text-align: center;
+    color: var(--gris);
+    padding: 2rem;
+    border-top: 1px solid #23232f
+}
+
+/* Panel */
+.cita {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    background: var(--panel);
+    border: 1px solid #26263a;
+    border-left: 4px solid var(--morado);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: .8rem
+}
+
+.cita p {
+    margin: .15rem 0;
+    color: var(--gris);
+    font-size: .9rem
+}
+
+.cita.asistio {
+    border-left-color: var(--ok)
+}
+
+.cita.cancelada,
+.cita.no_asistio {
+    border-left-color: var(--err);
+    opacity: .8
+}
+
+.chip {
+    display: inline-block;
+    background: #26263a;
+    border-radius: 99px;
+    padding: .15rem .7rem;
+    font-size: .8rem;
+    margin-left: .4rem
+}
+
+.chip button {
+    background: none;
+    border: 0;
+    color: var(--blanco);
+    cursor: pointer;
+    font-size: 1rem
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center
+}
+
+.acciones button {
+    background: #26263a;
+    color: var(--blanco);
+    border: 0;
+    border-radius: 8px;
+    padding: .55rem .9rem;
+    cursor: pointer
+}
+
+.acciones button:hover {
+    background: var(--morado)
+}
+
+.acciones .peligro:hover {
+    background: var(--err)
+}
+
+.fila-dia {
+    grid-template-columns: 110px 1fr;
+    align-items: center
+}
+
+.vacio {
+    color: var(--gris)
+}
+
+@media (max-width:560px) {
+    .dos {
+        grid-template-columns: 1fr
+    }
+
+    .fila-dia {
+        grid-template-columns: 1fr
+    }
+
+    .top {
+        justify-content: center
+    }
+}
+
+.admin main {
+    width: 100%;
+    padding-inline: clamp(1rem, 5vw, 5%);
+}
+
+.admin .form {
+    width: min(100%, 560px);
+}
+
+.admin input,
+.admin select,
+.admin button {
+    min-width: 0;
+}
+
+.admin input,
+.admin select,
+.admin .btn,
+.admin .acciones button,
+.admin .chip button {
+    min-height: 44px;
+}
+
+.cita > div {
+    min-width: 0;
+}
+
+.cita p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .admin .top {
+        justify-content: flex-start;
+        padding-inline: 1rem;
+    }
+
+    .admin main {
+        padding-inline: 1rem;
+    }
+
+    .admin section {
+        padding-block: clamp(2rem, 8vw, 3.5rem);
+    }
+
+    .cita {
+        flex-direction: column;
+    }
+
+    .acciones {
+        width: 100%;
+    }
+
+    .acciones button {
+        flex: 1 1 auto;
+    }
+
+    #panel .form {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .admin .dos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fila-dia {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .5rem;
+    }
+
+    .acciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acciones .peligro {
+        grid-column: 1 / -1;
+    }
+
+    #login .form {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
