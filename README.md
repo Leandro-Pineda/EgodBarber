@@ -15,3 +15,11 @@ Arquitectura MVC en TypeScript (POO) + Google Sheets/Apps Script como backend.
     npm start        (abre http://localhost:3000)
 
 Antes, pega la URL de tu Web App en `src/config.ts`. Para publicar gratis: GitHub Pages o Netlify (sube la carpeta con `dist/`).
+
+### Publicar en Netlify
+
+El archivo `netlify.toml` configura Netlify para ejecutar `npm run build` y publicar la raíz del proyecto. Así se generan y despliegan los archivos `dist/` que cargan las páginas.
+
+### Configurar el acceso al panel
+
+En Apps Script, abre **Configuración del proyecto > Propiedades del script** y define `ADMIN_TOKEN` con la clave que usarás en el panel. No guardes esa clave en este repositorio. La propiedad se aplica sin volver a desplegar la Web App.
