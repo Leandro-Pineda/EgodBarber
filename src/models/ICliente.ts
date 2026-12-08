@@ -5,6 +5,12 @@ export enum EstadoReserva {
   NoAsistio = "no_asistio",
 }
 
+export enum EstadoPago {
+  Pagado = "pagado",
+  Fiado = "fiado",
+  SinRegistrar = "sin_registrar",
+}
+
 export interface ICliente {
   getId(): string;            setId(v: string): void;
   getNombre(): string;        setNombre(v: string): void;
@@ -16,6 +22,7 @@ export interface ICliente {
   getAnio(): number;          setAnio(v: number): void;
   getHora(): string;          setHora(v: string): void;
   getEstado(): EstadoReserva; setEstado(v: EstadoReserva): void;
+  getPago(): EstadoPago;       setPago(v: EstadoPago): void;
   getFechaISO(): string;
   toJSON(): Record<string, unknown>;
 }

@@ -1,4 +1,4 @@
-import { EstadoReserva, ICliente } from "../models/ICliente.js";
+import { EstadoPago, EstadoReserva, ICliente } from "../models/ICliente.js";
 import { Horario } from "../models/IBarberia.js";
 
 export type Tipo = "ok" | "error" | "info";
@@ -23,7 +23,9 @@ export interface IVistaAdmin {
   leerHorario(): Horario;
   alIngresar(cb: (token: string) => void): void;
   alCambiarEstado(cb: (id: string, estado: EstadoReserva) => void): void;
+  alCambiarPago(cb: (id: string, pago: EstadoPago) => void): void;
   alGuardarHorario(cb: () => void): void;
   alBloquear(cb: (fecha: string) => void): void;
   alDesbloquear(cb: (fecha: string) => void): void;
+  alEliminarCanceladasYNoAsistio(cb: () => void): void;
 }

@@ -2,7 +2,7 @@
  * EgodBarber · Backend en Google Apps Script (script vinculado a tu Google Sheet)
  * Hojas: Reservas, Config.  Ejecuta inicializar() UNA vez.
  */
-const COLS = ['id','nombre','correo','servicio','precio','dia','mes','anio','hora','estado','confirmada','rec24','rec1','creadoEn'];
+const COLS = ['id','nombre','correo','servicio','precio','dia','mes','anio','hora','estado','confirmada','rec24','rec1','creadoEn','pago'];
 const NOMBRE_NEGOCIO = 'EgodBarber';
 const PRECIOS_SERVICIO = {
   'Corte clásico': 5,
@@ -15,7 +15,7 @@ function inicializar() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let r = ss.getSheetByName('Reservas') || ss.insertSheet('Reservas');
   r.clear(); r.appendRow(COLS);
-  r.getRange('A:N').setNumberFormat('@');           // todo como texto (evita que 10:00 se vuelva fecha)
+  r.getRange('A:O').setNumberFormat('@');           // todo como texto (evita que 10:00 se vuelva fecha)
   r.setFrozenRows(1);
   let c = ss.getSheetByName('Config') || ss.insertSheet('Config');
   c.clear(); c.appendRow(['clave', 'valor']);
@@ -61,6 +61,17 @@ function leerReservas() {
     const o = {}; COLS.forEach((c, i) => o[c] = c === 'hora' ? normalizarHora(f[i], zona) : f[i]); return o;
   });
 }
+function asegurarColumnaPago() {
+  const h = hoja('Reservas');
+  const columna = COLS.indexOf('pago') + 1;
+  const encabezado = h.getRange(1, columna).getValue();
+  if (encabezado && encabezado !== 'pago')
+    throw new Error('La columna O de Reservas ya está ocupada; revisa la hoja antes de activar el registro de pagos.');
+  if (encabezado !== 'pago') {
+    h.getRange(1, columna).setValue('pago');
+    h.getRange(1, columna, h.getMaxRows()).setNumberFormat('@');
+  }
+}
 function esAdmin(token) { return token && token === PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN'); }
 function fechaISO(r) { return `${r.anio}-${pad(r.mes)}-${pad(r.dia)}`; }
 
@@ -75,6 +86,7 @@ function doGet(e) {
     }
     if (a === 'admin') {
       if (!esAdmin(p.token)) return json({ ok: false, error: 'Clave incorrecta.' });
+      asegurarColumnaPago();
       const cfg = leerConfig();
       return json({ ok: true, horario: cfg.horario, bloqueos: cfg.bloqueos, reservas: leerReservas() });
     }
@@ -91,12 +103,15 @@ function doPost(e) {
     if (!esAdmin(b.token)) return json({ ok: false, error: 'Clave incorrecta.' });
     if (b.action === 'guardarConfig') { escribirConfig('horario', b.horario); escribirConfig('bloqueos', b.bloqueos); return json({ ok: true }); }
     if (b.action === 'cambiarEstado') return json(cambiarEstado(b.id, b.estado));
+    if (b.action === 'cambiarPago') return json(cambiarPago(b.id, b.pago));
+    if (b.action === 'eliminarCanceladasYNoAsistio') return json(eliminarCanceladasYNoAsistio());
     return json({ ok: false, error: 'Acción desconocida.' });
   } catch (err) { return json({ ok: false, error: String(err) }); }
   finally { lock.releaseLock(); }
 }
 
 function crearReserva(r) {
+  asegurarColumnaPago();
   if (!Object.prototype.hasOwnProperty.call(PRECIOS_SERVICIO, r.servicio))
     return { ok: false, error: 'El servicio seleccionado no es válido.' };
   const cfg = leerConfig(); const fecha = `${r.anio}-${pad(r.mes)}-${pad(r.dia)}`;
@@ -106,7 +121,7 @@ function crearReserva(r) {
   if (leerReservas().some(x => x.estado === 'programada' && fechaISO(x) === fecha && x.hora === r.hora))
     return { ok: false, error: 'Alguien acaba de tomar esa hora. Elige otra, ¡hay más espacios!' };
   const id = Utilities.getUuid();
-  hoja('Reservas').appendRow([id, r.nombre, r.correo, r.servicio, PRECIOS_SERVICIO[r.servicio], r.dia, r.mes, r.anio, r.hora, 'programada', 'no', '', '', new Date().toISOString()]);
+  hoja('Reservas').appendRow([id, r.nombre, r.correo, r.servicio, PRECIOS_SERVICIO[r.servicio], r.dia, r.mes, r.anio, r.hora, 'programada', 'no', '', '', new Date().toISOString(), 'pagado']);
   correoConfirmacion({ id, nombre: r.nombre, correo: r.correo, servicio: r.servicio, dia: r.dia, mes: r.mes, anio: r.anio, hora: r.hora });
   return { ok: true, id };
 }
@@ -115,6 +130,33 @@ function cambiarEstado(id, estado) {
   const h = hoja('Reservas'); const d = h.getDataRange().getValues();
   for (let i = 1; i < d.length; i++) if (d[i][0] === id) { h.getRange(i + 1, COLS.indexOf('estado') + 1).setValue(estado); return { ok: true }; }
   return { ok: false, error: 'Reserva no encontrada.' };
+}
+
+function cambiarPago(id, pago) {
+  if (pago !== 'pagado' && pago !== 'fiado')
+    return { ok: false, error: 'Estado de pago inválido.' };
+  asegurarColumnaPago();
+  const h = hoja('Reservas'); const d = h.getDataRange().getValues();
+  for (let i = 1; i < d.length; i++) {
+    if (d[i][0] === id) {
+      h.getRange(i + 1, COLS.indexOf('pago') + 1).setValue(pago);
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'Reserva no encontrada.' };
+}
+
+function eliminarCanceladasYNoAsistio() {
+  asegurarColumnaPago();
+  const h = hoja('Reservas'); const d = h.getDataRange().getValues();
+  let eliminadas = 0;
+  for (let i = d.length - 1; i >= 1; i--) {
+    if (d[i][COLS.indexOf('estado')] === 'cancelada' || d[i][COLS.indexOf('estado')] === 'no_asistio') {
+      h.deleteRow(i + 1);
+      eliminadas++;
+    }
+  }
+  return { ok: true, eliminadas };
 }
 
 /* ---------- Correos ---------- */

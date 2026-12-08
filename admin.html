@@ -25,7 +25,7 @@
       
       <section>
         <h2>Horario semanal</h2>
-        <button class="btn" type="submit"><a href="index.html" class="admin">Regresar a la pagina</a></button>
+        <a href="index.html" class="btn">Regresar a la página</a>
         <p class="sub">Escribe las horas que trabajas cada día separadas por coma (formato 24 h). Déjalo vacío si descansas.</p>
         <div id="horario-semana" class="form"></div><br>
         <button id="btn-guardar" class="btn" type="button">Guardar horario</button>
@@ -34,15 +34,17 @@
         <h2>Días que no trabajas</h2>
         <div class="dos"><input id="fecha-bloqueo" type="date"><button id="btn-bloquear" class="btn" type="button">Bloquear día</button></div>
         <div id="bloqueos" class="chips"></div>
-        <section>
-          <section>
-            <p>Excel con todo los datos del cliente, para verificar del parte del cliente si va a asistir a la cita <br>
-            <button class="btn" type="submit"><a href="https://docs.google.com/spreadsheets/d/161Fvsql_6bCBAp3dKzEQo_B5b9K2GtyXVOjB1PFHsAs/edit?gid=1759599504#gid=1759599504">Estadisticas</a></button>
-            </p>
-            <br>
-            <h2>Tus citas</h2>
+      </section>
+      <section>
+        <p>Consulta la hoja de cálculo para revisar los datos de tus clientes.</p>
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/161Fvsql_6bCBAp3dKzEQo_B5b9K2GtyXVOjB1PFHsAs/edit?gid=1759599504#gid=1759599504" target="_blank" rel="noopener noreferrer">Estadísticas</a>
+        <h2>Tus citas</h2>
+        <button id="btn-eliminar-canceladas-y-no-asistio" class="btn peligro" type="button">Borrar canceladas y no asistidas</button>
         <div id="lista-reservas"></div>
       </section>
+      <section>
+        <h2>Citas fiadas</h2>
+        <div id="lista-fiados"></div>
       </section>
     </div>
   </main>

@@ -1,4 +1,4 @@
-import { EstadoReserva, ICliente } from "./ICliente.js";
+import { EstadoPago, EstadoReserva, ICliente } from "./ICliente.js";
 
 /** Clase menor: representa al cliente y los datos de su reserva. */
 export class Cliente implements ICliente {
@@ -12,13 +12,16 @@ export class Cliente implements ICliente {
   private anio: number;
   private hora: string;
   private estado: EstadoReserva;
+  private pago: EstadoPago;
 
   constructor(nombre: string, correo: string, servicio: string, precio: number,
               dia: number, mes: number, anio: number, hora: string,
-              id: string = "", estado: EstadoReserva = EstadoReserva.Programada) {
+              id: string = "", estado: EstadoReserva = EstadoReserva.Programada,
+              pago: EstadoPago = EstadoPago.SinRegistrar) {
     this.id = id; this.nombre = ""; this.correo = ""; this.servicio = "";
     this.precio = 0; this.dia = 1; this.mes = 1; this.anio = 2000; this.hora = "";
     this.estado = estado;
+    this.pago = pago;
     this.setNombre(nombre); this.setCorreo(correo); this.setServicio(servicio);
     this.setPrecio(precio); this.setDia(dia); this.setMes(mes);
     this.setAnio(anio); this.setHora(hora);
@@ -79,6 +82,9 @@ export class Cliente implements ICliente {
   getEstado(): EstadoReserva { return this.estado; }
   setEstado(v: EstadoReserva): void { this.estado = v; }
 
+  getPago(): EstadoPago { return this.pago; }
+  setPago(v: EstadoPago): void { this.pago = v; }
+
   /** Fecha en formato YYYY-MM-DD */
   getFechaISO(): string {
     const p = (n: number) => String(n).padStart(2, "0");
@@ -89,13 +95,14 @@ export class Cliente implements ICliente {
     return {
       id: this.id, nombre: this.nombre, correo: this.correo, servicio: this.servicio,
       precio: this.precio, dia: this.dia, mes: this.mes, anio: this.anio,
-      hora: this.hora, estado: this.estado,
+      hora: this.hora, estado: this.estado, pago: this.pago,
     };
   }
 
   static fromJSON(o: any): Cliente {
     return new Cliente(o.nombre, o.correo, o.servicio, Number(o.precio),
       Number(o.dia), Number(o.mes), Number(o.anio), String(o.hora),
-      String(o.id), o.estado as EstadoReserva);
+      String(o.id), o.estado as EstadoReserva,
+      Object.values(EstadoPago).includes(o.pago) ? o.pago : EstadoPago.SinRegistrar);
   }
 }

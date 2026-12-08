@@ -1,5 +1,5 @@
 import { Cliente } from "../models/Cliente.js";
-import { EstadoReserva, ICliente } from "../models/ICliente.js";
+import { EstadoPago, EstadoReserva, ICliente } from "../models/ICliente.js";
 import { Horario, Ocupada } from "../models/IBarberia.js";
 import { DatosAdmin, DatosPublicos, IRepositorio } from "./IRepositorio.js";
 
@@ -37,7 +37,12 @@ export class AppsScriptRepositorio implements IRepositorio {
 
   private async leer(res: Response): Promise<any> {
     const data = await res.json();
-    if (!data.ok) throw new Error(data.error || "No pudimos conectar. Intenta de nuevo.");
+    if (!data.ok) {
+      if (data.error === "Acción desconocida.") {
+        throw new Error("La Web App de Apps Script está desactualizada o la URL apunta a otra implementación. Publica una nueva versión y verifica la URL configurada.");
+      }
+      throw new Error(data.error || "No pudimos conectar. Intenta de nuevo.");
+    }
     return data;
   }
 
@@ -75,5 +80,14 @@ export class AppsScriptRepositorio implements IRepositorio {
 
   async cambiarEstado(token: string, id: string, estado: EstadoReserva): Promise<void> {
     await this.post({ action: "cambiarEstado", token, id, estado });
+  }
+
+  async cambiarPago(token: string, id: string, pago: EstadoPago): Promise<void> {
+    await this.post({ action: "cambiarPago", token, id, pago });
+  }
+
+  async eliminarCanceladasYNoAsistio(token: string): Promise<number> {
+    const d = await this.post({ action: "eliminarCanceladasYNoAsistio", token });
+    return d.eliminadas as number;
   }
 }

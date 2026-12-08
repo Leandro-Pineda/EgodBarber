@@ -1,4 +1,4 @@
-import { EstadoReserva, ICliente } from "./ICliente.js";
+import { EstadoPago, EstadoReserva, ICliente } from "./ICliente.js";
 import { Horario, IBarberia, Ocupada } from "./IBarberia.js";
 
 /** Clase mayor (procesadora): reglas de negocio de la barbería. */
@@ -73,5 +73,11 @@ export class Barberia implements IBarberia {
     if (!r) throw new Error("Reserva no encontrada.");
     r.setEstado(estado);
     this.setReservas(this.reservas);
+  }
+
+  cambiarPago(id: string, pago: EstadoPago): void {
+    const r = this.reservas.find(x => x.getId() === id);
+    if (!r) throw new Error("Reserva no encontrada.");
+    r.setPago(pago);
   }
 }

@@ -296,6 +296,10 @@ footer {
     border-left-color: var(--ok)
 }
 
+.cita.fiado {
+    border-left-color: #f59e0b
+}
+
 .cita.cancelada,
 .cita.no_asistio {
     border-left-color: var(--err);
@@ -348,6 +352,24 @@ footer {
 
 .acciones .peligro:hover {
     background: var(--err)
+}
+
+.acciones .seleccionado {
+    background: var(--morado);
+    box-shadow: inset 0 0 0 1px var(--morado2);
+}
+
+.pago-acciones {
+    flex-basis: 100%;
+}
+
+.admin .btn.peligro {
+    margin: 1rem 0;
+    background: #991b1b;
+}
+
+.admin .btn.peligro:hover {
+    background: var(--err);
 }
 
 .fila-dia {

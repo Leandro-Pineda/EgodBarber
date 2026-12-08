@@ -1,5 +1,5 @@
 import { IBarberia } from "../models/IBarberia.js";
-import { EstadoReserva } from "../models/ICliente.js";
+import { EstadoPago, EstadoReserva } from "../models/ICliente.js";
 import { IRepositorio } from "../services/IRepositorio.js";
 import { IVistaAdmin } from "../views/IVista.js";
 
@@ -15,9 +15,11 @@ export class AdminController {
   iniciar(): void {
     this.vista.alIngresar(t => this.ingresar(t));
     this.vista.alCambiarEstado((id, e) => this.cambiarEstado(id, e));
+    this.vista.alCambiarPago((id, pago) => this.cambiarPago(id, pago));
     this.vista.alGuardarHorario(() => this.guardarHorario());
     this.vista.alBloquear(f => this.bloquear(f));
     this.vista.alDesbloquear(f => { this.barberia.desbloquearFecha(f); this.guardarHorario(); });
+    this.vista.alEliminarCanceladasYNoAsistio(() => this.eliminarCanceladasYNoAsistio());
     const guardado = sessionStorage.getItem("egod_token");
     if (guardado) this.ingresar(guardado);
   }
@@ -49,6 +51,27 @@ export class AdminController {
       await this.repo.cambiarEstado(this.token, id, estado);
       this.barberia.cambiarEstado(id, estado);
       this.vista.renderReservas(this.barberia.getReservas());
+    } catch (e) { this.vista.mostrarMensaje((e as Error).message, "error"); }
+  }
+
+  private async cambiarPago(id: string, pago: EstadoPago): Promise<void> {
+    try {
+      await this.repo.cambiarPago(this.token, id, pago);
+      this.barberia.cambiarPago(id, pago);
+      this.vista.renderReservas(this.barberia.getReservas());
+    } catch (e) { this.vista.mostrarMensaje((e as Error).message, "error"); }
+  }
+
+  private async eliminarCanceladasYNoAsistio(): Promise<void> {
+    try {
+      const eliminadas = await this.repo.eliminarCanceladasYNoAsistio(this.token);
+      await this.cargar();
+      this.vista.mostrarMensaje(
+        eliminadas
+          ? `Se borraron ${eliminadas} cita${eliminadas === 1 ? "" : "s"} cancelada${eliminadas === 1 ? "" : "s"} o no asistida${eliminadas === 1 ? "" : "s"}.`
+          : "No había citas canceladas ni marcadas como «No asistió» para borrar.",
+        "ok",
+      );
     } catch (e) { this.vista.mostrarMensaje((e as Error).message, "error"); }
   }
 
